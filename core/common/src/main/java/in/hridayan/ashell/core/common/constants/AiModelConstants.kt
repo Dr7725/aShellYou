@@ -60,6 +60,7 @@ object AiModelConstants {
         }
 
         LlmProvider.OpenRouter -> emptyList()
+        LlmProvider.Custom -> emptyList()
     }
 
     fun staticChain(
