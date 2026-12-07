@@ -29,6 +29,6 @@ class LlmModelCatalogImpl @Inject constructor(
         LlmProvider.Gemini -> geminiModelCatalog.chain(tier, toolsRequired, preferReasoning)
         LlmProvider.Groq -> groqModelCatalog.chain(tier, toolsRequired, preferReasoning)
         LlmProvider.OpenRouter -> openRouterModelCatalog.chain(tier, toolsRequired, preferReasoning)
-        LlmProvider.Custom -> listOf(CustomLlmPrefs.getModelId(context))
+        LlmProvider.Custom -> listOfNotNull(CustomLlmPrefs.getModelId(context).takeIf { it.isNotBlank() })
     }
 }

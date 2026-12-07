@@ -92,7 +92,7 @@ object CloudAiModule {
                 httpClient,
                 OpenAiCompatibleConfig(
                     provider = LlmProvider.Custom,
-                    chatCompletionsUrl = CustomLlmPrefs.DEFAULT_BASE_URL,
+                    chatCompletionsUrl = "",
                     dynamicUrl = { CustomLlmPrefs.getChatCompletionsUrl(context) }
                 )
             ),
