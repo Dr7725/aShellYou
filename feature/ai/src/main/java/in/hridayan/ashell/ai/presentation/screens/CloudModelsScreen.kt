@@ -157,7 +157,6 @@ fun CloudModelsScreen(
  * holds no nodes, so the heading is drawn here using the same metrics the library uses.
  */
 @Composable
-@Composable
 private fun CustomProviderConfigCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var baseUrl by remember { mutableStateOf(CustomLlmPrefs.getBaseUrl(context)) }
@@ -200,6 +199,7 @@ private fun CustomProviderConfigCard(modifier: Modifier = Modifier) {
     }
 }
 
+@Composable
 private fun ApiKeyGroupHeader(modifier: Modifier = Modifier) {
     Text(
         modifier = modifier,
