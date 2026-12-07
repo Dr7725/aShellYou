@@ -119,7 +119,10 @@ fun CloudModelsScreen(
                             onVerifyApiKey = { viewModel.verifyKey(provider) },
                         )
 
-                        if (provider == LlmProvider.Custom) {
+                    }
+
+                    if (provider == LlmProvider.Custom) {
+                        item("custom_provider_config") {
                             CustomProviderConfigCard(
                                 modifier = Modifier
                                     .fillMaxWidth()
