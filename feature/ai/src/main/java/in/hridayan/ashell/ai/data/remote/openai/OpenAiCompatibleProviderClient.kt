@@ -135,7 +135,7 @@ internal class OpenAiCompatibleProviderClient(
         onEvent: suspend (LlmStreamEvent) -> Unit,
     ) {
         try {
-            httpClient.preparePost(config.chatCompletionsUrl) {
+            httpClient.preparePost(config.resolveUrl()) {
                 timeout {
                     socketTimeoutMillis = STREAM_SOCKET_TIMEOUT_MS
                     requestTimeoutMillis = STREAM_REQUEST_TIMEOUT_MS
@@ -173,7 +173,7 @@ internal class OpenAiCompatibleProviderClient(
         )
 
         val response: HttpResponse = try {
-            httpClient.post(config.chatCompletionsUrl) {
+            httpClient.post(config.resolveUrl()) {
                 applyCommonHeaders(apiKey)
                 setBody(request)
             }

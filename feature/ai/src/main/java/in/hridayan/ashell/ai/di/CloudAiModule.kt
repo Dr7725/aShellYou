@@ -8,6 +8,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import `in`.hridayan.ashell.ai.data.remote.GeminiProviderClient
 import `in`.hridayan.ashell.ai.data.remote.catalog.LlmModelCatalogImpl
+import `in`.hridayan.ashell.ai.data.remote.openai.CustomLlmPrefs
 import `in`.hridayan.ashell.ai.data.remote.openai.OpenAiCompatibleConfig
 import `in`.hridayan.ashell.ai.data.remote.openai.OpenAiCompatibleProviderClient
 import `in`.hridayan.ashell.ai.data.repository.CloudAnalysisRepositoryImpl
@@ -75,6 +76,7 @@ object CloudAiModule {
     fun provideLlmProviderClientMap(
         gemini: GeminiProviderClient,
         httpClient: HttpClient,
+        @ApplicationContext context: Context,
     ): Map<LlmProvider, @JvmSuppressWildcards LlmProviderClient> =
         mapOf<LlmProvider, LlmProviderClient>(
             LlmProvider.Gemini to gemini,
@@ -85,6 +87,14 @@ object CloudAiModule {
             LlmProvider.OpenRouter to OpenAiCompatibleProviderClient(
                 httpClient,
                 OpenAiCompatibleConfig.OpenRouter
+            ),
+            LlmProvider.Custom to OpenAiCompatibleProviderClient(
+                httpClient,
+                OpenAiCompatibleConfig(
+                    provider = LlmProvider.Custom,
+                    chatCompletionsUrl = CustomLlmPrefs.DEFAULT_BASE_URL,
+                    dynamicUrl = { CustomLlmPrefs.getChatCompletionsUrl(context) }
+                )
             ),
         )
 

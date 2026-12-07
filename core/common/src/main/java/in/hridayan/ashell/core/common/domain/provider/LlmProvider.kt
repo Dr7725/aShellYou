@@ -19,8 +19,10 @@ sealed class LlmProvider(val id: String, val displayName: String) {
 
     data object OpenRouter : LlmProvider("openrouter", "OpenRouter")
 
+    data object Custom : LlmProvider("custom", "通用接口 (OpenAI)")
+
     companion object {
-        val all: List<LlmProvider> by lazy { listOf(Gemini, Groq, OpenRouter) }
+        val all: List<LlmProvider> by lazy { listOf(Gemini, Groq, OpenRouter, Custom) }
 
         fun fromId(id: String): LlmProvider? = all.firstOrNull { it.id == id }
     }

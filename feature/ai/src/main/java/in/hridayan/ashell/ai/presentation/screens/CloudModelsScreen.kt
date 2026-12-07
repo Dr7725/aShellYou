@@ -1,6 +1,16 @@
 package `in`.hridayan.ashell.ai.presentation.screens
 
+import android.widget.Toast
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import `in`.hridayan.ashell.ai.data.remote.openai.CustomLlmPrefs
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -108,6 +118,14 @@ fun CloudModelsScreen(
                             onDeleteApiKey = { viewModel.deleteApiKey(provider) },
                             onVerifyApiKey = { viewModel.verifyKey(provider) },
                         )
+
+                        if (provider == LlmProvider.Custom) {
+                            CustomProviderConfigCard(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 15.dp, vertical = 5.dp)
+                            )
+                        }
                     }
                 }
 
@@ -139,6 +157,49 @@ fun CloudModelsScreen(
  * holds no nodes, so the heading is drawn here using the same metrics the library uses.
  */
 @Composable
+@Composable
+private fun CustomProviderConfigCard(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    var baseUrl by remember { mutableStateOf(CustomLlmPrefs.getBaseUrl(context)) }
+    var modelId by remember { mutableStateOf(CustomLlmPrefs.getModelId(context)) }
+
+    Card(modifier = modifier) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = "通用接口地址与模型设置",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            OutlinedTextField(
+                value = baseUrl,
+                onValueChange = { baseUrl = it },
+                label = { Text("接口地址 (Base URL)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            OutlinedTextField(
+                value = modelId,
+                onValueChange = { modelId = it },
+                label = { Text("模型名称 (Model ID)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            Button(
+                onClick = {
+                    CustomLlmPrefs.setBaseUrl(context, baseUrl)
+                    CustomLlmPrefs.setModelId(context, modelId)
+                    Toast.makeText(context, "已保存通用接口配置", Toast.LENGTH_SHORT).show()
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("保存地址与模型")
+            }
+        }
+    }
+}
+
 private fun ApiKeyGroupHeader(modifier: Modifier = Modifier) {
     Text(
         modifier = modifier,

@@ -13,7 +13,10 @@ internal data class OpenAiCompatibleConfig(
     val provider: LlmProvider,
     val chatCompletionsUrl: String,
     val extraHeaders: Map<String, String> = emptyMap(),
+    val dynamicUrl: (() -> String)? = null,
 ) {
+    fun resolveUrl(): String = dynamicUrl?.invoke() ?: chatCompletionsUrl
+
     companion object {
         private const val GROQ_CHAT_COMPLETIONS_URL =
             "https://api.groq.com/openai/v1/chat/completions"

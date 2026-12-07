@@ -59,5 +59,16 @@ fun apiKeyHelpFor(provider: LlmProvider): ApiKeyHelp = remember(provider.id) {
                 R.string.openrouter_api_key_step_4,
             ),
         )
+
+        LlmProvider.Custom -> ApiKeyHelp(
+            url = UrlConst.URL_OPENROUTER_API_KEY,
+            displayUrl = UrlConst.URL_OPENROUTER,
+            firstStepRes = R.string.openrouter_api_key_step_1,
+            remainingStepRes = listOf(
+                R.string.openrouter_api_key_step_2,
+                R.string.openrouter_api_key_step_3,
+                R.string.openrouter_api_key_step_4,
+            ),
+        )
     }
 }
